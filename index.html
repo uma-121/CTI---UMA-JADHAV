@@ -1,0 +1,105 @@
+<html>
+<head>
+  <title>Cyber Threat Intelligence Collector</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #2f3e46; /* dark grey-blue */
+      color: #e0fbfc; /* off-white */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h1 {
+      color: #00b894; /* turquoise-green */
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-control {
+      background-color: #354f52; /* dark grey */
+      border: 1px solid #00b894;
+      color: #e0fbfc;
+    }
+
+    .form-control::placeholder {
+      color: #a7c7c5; /* light turquoise-grey */
+    }
+
+    .form-control:focus {
+      border-color: #55efc4; /* bright turquoise */
+      box-shadow: 0 0 0 0.2rem rgba(85, 239, 196, 0.4);
+      background-color: #354f52;
+      color: #e0fbfc;
+    }
+
+    .btn-primary {
+      background-color: #00b894;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #019875;
+    }
+
+    .btn-secondary {
+      background-color: #7f8c8d; /* grey */
+      border: none;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background-color: #636e72;
+      color: white;
+    }
+
+    table.table {
+      color: #e0fbfc;
+    }
+
+    table thead {
+      background-color: #354f52;
+      color: #00b894;
+    }
+
+    table tbody tr:nth-child(even) {
+      background-color: #52796f; /* muted greenish-grey */
+    }
+
+    table tbody tr:nth-child(odd) {
+      background-color: #354f52;
+    }
+
+    hr {
+      border-top: 1px solid #00b894;
+    }
+  </style>
+</head>
+<body class="p-4 container">
+  <h1>Cyber Threat Intelligence Collector</h1>
+  <form method="post" action="/">
+    <div class="mb-2"><input name="url" class="form-control" placeholder="URL"></div>
+    <div class="mb-2"><input name="ip" class="form-control" placeholder="IP"></div>
+    <div class="mb-2"><textarea name="email_content" class="form-control" placeholder="Email content"></textarea></div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+  <hr>
+  <h3>Submissions</h3>
+  <table class="table table-striped">
+    <thead><tr><th>ID</th><th>Type</th><th>URL</th><th>IP</th><th>Prob</th><th>Time</th></tr></thead>
+    <tbody>
+    {% for s in submissions %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.input_type }}</td>
+        <td>{{ s.url }}</td>
+        <td>{{ s.ip }}</td>
+        <td>{{ '%.2f'|format(s.threat_probability) }}</td>
+        <td>{{ s.created_at }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <a href="/advanced" class="btn btn-secondary">Open Advanced Dashboard</a>
+ 
+</body>
+</html>

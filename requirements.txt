@@ -1,0 +1,6 @@
+flask
+flask_sqlalchemy
+joblib
+scikit-learn
+pandas
+
